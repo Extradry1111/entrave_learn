@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrave Academy: Master Prediction Markets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header id="header">
+        <div class="logo-container" onclick="showSection('home')">
+            <img src="logo.png" alt="Entrave Logo" class="logo-img" onerror="this.style.display='none'">
+            <span class="logo-text">Entrave Academy</span>
+        </div>
+        <nav>
+            <a href="#" data-section="home" class="nav-item active">Home</a>
+            <a href="#" data-section="lessons" class="nav-item">Lessons</a>
+            <a href="#" data-section="flashcards" class="nav-item">Glossary</a>
+            <a href="#" data-section="library" class="nav-item">Documentation</a>
+            <a href="#" data-section="certificate" class="nav-item">Certificate</a>
+        </nav>
+        <div class="header-streak">
+            <i class="fas fa-fire streak-icon-small"></i>
+            <span id="current-streak-header">0 Days</span>
+        </div>
+    </header>
+
+    <main id="app-container">
+
+        <!-- HOME SECTION -->
+        <section id="home" class="content-section active">
+            <div class="hero-section section-card">
+                <h1>Master Prediction Markets on Entrave</h1>
+                <p>Learn how to create markets, trade outcomes, and earn rewards on Entrave—the next-generation prediction-market platform powered by BNB Chain and PancakeSwap Infinity.</p>
+                <button class="cta-button" onclick="showSection('lessons')">Start Learning Now</button>
+            </div>
+
+            <div class="progress-stats section-card">
+                <h2>Your Prediction Markets Journey</h2>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h3>Overall Progress</h3>
+                        <div class="progress-bar-container">
+                            <div id="overall-progress-bar" class="progress-bar" style="width: 0%;"></div>
+                        </div>
+                        <span id="progress-percent">0% Completed (0/6 Lessons Passed)</span>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Learning Streak</h3>
+                        <i class="fas fa-fire streak-icon"></i>
+                        <span id="current-streak">0 Days</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini-game-container section-card">
+                <h2>Interactive Demo: Create Your First Market</h2>
+                <p>Experience real prediction market mechanics with YES/NO shares and live price calculations.</p>
+                <button class="learn-more-button cta-button" onclick="openMarketSimulator()">Launch Market Simulator</button>
+            </div>
+        </section>
+
+        <!-- LESSONS SECTION -->
+        <section id="lessons" class="content-section hidden">
+            <h1>Entrave Academy Curriculum</h1>
+            <div id="lessons-list" class="grid-container"></div>
+        </section>
+
+        <!-- LESSON VIEWER -->
+        <section id="lesson-viewer" class="content-section hidden">
+            <button class="back-button" onclick="showSection('lessons')"><i class="fas fa-arrow-left"></i> Back to Lessons</button>
+            <h2 id="lesson-title"></h2>
+            
+            <div class="lesson-content-wrapper section-card">
+                <div class="lesson-progress-bar-container">
+                    <span class="progress-label">Read Progress: <span id="read-progress-percent">0%</span></span>
+                    <div id="lesson-read-progress" class="progress-bar lesson-bar-small" style="width: 0%;"></div>
+                </div>
+                
+                <div id="lesson-content-display"></div>
+
+                <div id="lesson-navigation-footer" class="hidden">
+                    <button id="next-lesson-btn" class="cta-button">Go to Next Lesson <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div id="quiz-area" class="quiz-container hidden section-card">
+                <h3>Quiz Time!</h3>
+                <p>Answer each question step-by-step. You need 4 out of 5 correct to pass and advance.</p>
+                
+                <div id="quiz-progress-info">
+                    <span id="quiz-step-indicator">Question 1 of 5</span>
+                </div>
+
+                <div id="quiz-question-display"></div>
+
+                <div id="quiz-navigation">
+                    <button id="quiz-next-btn" class="cta-button">Next Question</button>
+                </div>
+
+                <div id="quiz-results" class="hidden">
+                    <h3>Quiz Results</h3>
+                    <p id="quiz-score"></p>
+                    <div id="quiz-review"></div>
+                    <div id="quiz-hints"></div>
+                    <div class="quiz-result-actions">
+                        <button id="retry-quiz-btn" class="cta-button hidden">Retry Quiz</button>
+                        <button id="finish-quiz-btn" class="cta-button hidden">Back to Lessons</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLASHCARDS SECTION -->
+        <section id="flashcards" class="content-section hidden">
+            <h1>Prediction Markets Terminology</h1>
+            <p>Master Entrave's core concepts. Click any card to reveal definitions.</p>
+            <div id="flashcard-grid" class="grid-container"></div>
+        </section>
+
+        <!-- LIBRARY SECTION -->
+        <section id="library" class="content-section hidden">
+            <h1>Entrave Technical Documentation</h1>
+            <p>Deep dive into mechanics, architecture, and advanced features.</p>
+            <div id="library-content"></div>
+        </section>
+        
+        <!-- CERTIFICATE SECTION -->
+        <section id="certificate" class="content-section hidden">
+            <h1>Your Prediction Markets Certification</h1>
+            <div id="certificate-status" class="section-card">
+                <p id="certificate-message">Complete all 6 lessons and quizzes to earn your Entrave Academy Certification!</p>
+                <img id="certificate-display" src="certificate.png" alt="Entrave Academy Certificate" class="certificate-img hidden" onerror="this.style.display='none'">
+                <button id="download-certificate" class="cta-button hidden">Download Certificate</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MARKET SIMULATOR MODAL -->
+    <div id="market-simulator-modal" class="modal hidden">
+        <div class="modal-content section-card market-simulator">
+            <span class="modal-close" onclick="closeMarketSimulator()">&times;</span>
+            <h2>Market Simulator: Create & Trade</h2>
+            <p>Experience how Entrave markets work with live YES/NO pricing</p>
+            
+            <div class="simulator-container">
+                <!-- Market Setup -->
+                <div id="market-setup" class="setup-phase">
+                    <div class="setup-grid">
+                        <div class="setup-input">
+                            <label>Market Question</label>
+                            <input type="text" id="market-question" placeholder="Will BTC reach $100k by 2025?" value="Will BTC reach $100k by 2025?">
+                        </div>
+                        <div class="setup-input">
+                            <label>Initial Liquidity ($)</label>
+                            <input type="number" id="initial-liquidity" value="1000" min="100" step="100">
+                        </div>
+                        <div class="setup-input">
+                            <label>Initial YES Probability (%)</label>
+                            <input type="number" id="initial-probability" value="60" min="1" max="99" step="1">
+                        </div>
+                    </div>
+
+                    <button class="cta-button open-position-btn" onclick="createMarket()">
+                        <i class="fas fa-plus-circle"></i> Create Market
+                    </button>
+                </div>
+
+                <!-- Active Market Trading -->
+                <div id="trading-phase" class="trading-phase hidden">
+                    <div class="market-header">
+                        <h3 id="market-title"></h3>
+                        <div class="market-info-grid">
+                            <div class="info-item">
+                                <span class="label">Total Liquidity</span>
+                                <span id="total-liquidity-display" class="value">\$1,000</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Shares Outstanding</span>
+                                <span id="shares-outstanding-display" class="value">1,000</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Total Volume</span>
+                                <span id="total-volume-display" class="value">$0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- YES/NO Price Display -->
+                    <div class="market-prices">
+                        <div class="price-card yes-card">
+                            <h4>YES Shares</h4>
+                            <div class="price-display" id="yes-price">\$0.60</div>
+                            <div class="probability" id="yes-probability">60%</div>
+                        </div>
+                        <div class="price-card no-card">
+                            <h4>NO Shares</h4>
+                            <div class="price-display" id="no-price">\$0.40</div>
+                            <div class="probability" id="no-probability">40%</div>
+                        </div>
+                    </div>
+
+                    <!-- Trading Controls -->
+                    <div class="trading-controls-section">
+                        <h4>Trade Shares</h4>
+                        <div class="trading-grid">
+                            <div class="trade-input">
+                                <label>Amount to Trade ($)</label>
+                                <input type="number" id="trade-amount" value="100" min="10" step="10">
+                            </div>
+                        </div>
+
+                        <div class="trade-buttons">
+                            <button class="trade-btn yes-btn" onclick="buyShares('yes')">
+                                <i class="fas fa-arrow-up"></i> Buy YES
+                            </button>
+                            <button class="trade-btn no-btn" onclick="buyShares('no')">
+                                <i class="fas fa-arrow-down"></i> Buy NO
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- User Portfolio -->
+                    <div class="portfolio-section">
+                        <h4>Your Portfolio</h4>
+                        <div class="portfolio-grid">
+                            <div class="portfolio-item">
+                                <span class="label">YES Shares Held</span>
+                                <span id="yes-held" class="value">0</span>
+                            </div>
+                            <div class="portfolio-item">
+                                <span class="label">NO Shares Held</span>
+                                <span id="no-held" class="value">0</span>
+                            </div>
+                            <div class="portfolio-item">
+                                <span class="label">Unrealized PnL</span>
+                                <span id="portfolio-pnl" class="value">$0</span>
+                            </div>
+                            <div class="portfolio-item">
+                                <span class="label">Points Earned</span>
+                                <span id="portfolio-points" class="value">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Market History -->
+                    <div class="price-chart-container">
+                        <canvas id="price-history-chart"></canvas>
+                    </div>
+
+                    <!-- Resolve Market -->
+                    <div class="resolution-section">
+                        <h4>Resolve Market</h4>
+                        <div class="resolution-buttons">
+                            <button class="resolution-btn yes-outcome" onclick="resolveMarket('yes')">
+                                YES Occurred
+                            </button>
+                            <button class="resolution-btn no-outcome" onclick="resolveMarket('no')">
+                                NO Occurred
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="simulator-controls">
+                        <button class="control-btn" onclick="closeMarketSimulator()">
+                            <i class="fas fa-times"></i> Close Simulator
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="lesson-completed-notification" class="notification hidden">
+        <span id="completed-message">Lesson X Completed!</span>
+    </div>
+
+    <footer id="footer">
+        <p>Entrave Academy made with 💙 by @yaaaori | Learn prediction markets | Visit <a href="https://entrave.com" target="_blank" rel="noopener">entrave.com</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
